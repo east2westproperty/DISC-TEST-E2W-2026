@@ -291,6 +291,30 @@
     </form>
   </section>
 
+  <section id="a-otp" class="card hidden" style="max-width:420px;margin:40px auto">
+    <h2>Dashboard Rekap DISC</h2>
+    <p class="muted" id="otpIntro">Khusus admin East2West Property. Masukkan email admin Anda, kami kirimkan kode masuk 6 angka.</p>
+    <form id="otpEmailForm" novalidate>
+      <div class="field" id="f-otpemail">
+        <label for="otpEmail">Email admin</label>
+        <input type="email" id="otpEmail" placeholder="nama@gmail.com" autocomplete="email" inputmode="email">
+        <div class="err" id="otpEmailErr"></div>
+      </div>
+      <button class="btn" type="submit" id="otpSendBtn">Kirim Kode</button>
+    </form>
+    <form id="otpCodeForm" class="hidden" novalidate>
+      <div class="field" id="f-otpcode">
+        <label for="otpCode">Kode dari email</label>
+        <input type="text" id="otpCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 angka"
+          style="font-size:22px;letter-spacing:8px;text-align:center">
+        <div class="err" id="otpCodeErr"></div>
+        <div class="hint" id="otpSentTo"></div>
+      </div>
+      <button class="btn" type="submit" id="otpVerifyBtn">Masuk</button>
+      <button class="btn-ghost" type="button" id="otpBack" style="width:100%;margin-top:6px">← Ganti email / kirim ulang kode</button>
+    </form>
+  </section>
+
   <section id="a-dash" class="card hidden">
     <div class="adminbar">
       <div>
@@ -301,6 +325,7 @@
       <div style="display:flex;gap:8px">
         <a class="btn-sm" id="sheetLink" target="_blank" style="text-decoration:none" href="#">Buka Google Sheet</a>
         <button class="btn-sm" id="refreshBtn" type="button">↻ Muat ulang</button>
+        <button class="btn-sm hidden" id="logoutBtn" type="button">Keluar</button>
       </div>
     </div>
     <div class="filters">
@@ -657,10 +682,11 @@ $("refreshBtn").addEventListener("click", function () { loadRows(false); });
 function loadRows(fromLogin) {
   var btn = fromLogin ? $("loginBtn") : $("refreshBtn"), label = btn.textContent;
   btn.disabled = true; btn.textContent = "Memuat…";
-  api("getResults", adminPw).then(function (res) {
+  (IS_API ? api("getResultsToken", { token: adminToken }) : api("getResults", adminPw)).then(function (res) {
+    if (IS_API) { $("a-user").textContent = "Masuk sebagai " + res.email; show("a-user"); show("logoutBtn"); }
     allRows = (res.rows || []).slice().sort(function (a, b) { return (b.tanggal + b.submitted).localeCompare(a.tanggal + a.submitted); });
     $("sheetLink").href = res.sheetUrl || "#";
-    if (!IS_GAS) $("sheetLink").classList.add("hidden");
+    if (!IS_GAS && !IS_API) $("sheetLink").classList.add("hidden");
     var cur = $("q-rek").value, reks = {};
     allRows.forEach(function (r) { if (r.rekruter) reks[r.rekruter.trim()] = 1; });
     $("q-rek").innerHTML = '<option value="">Semua rekruter</option>' + Object.keys(reks).sort(function (a, b) { return a.localeCompare(b, "id", { sensitivity: "base" }); })
@@ -668,6 +694,7 @@ function loadRows(fromLogin) {
     $("q-rek").value = cur;
     hide("a-login"); show("a-dash"); renderTable();
   }).catch(function (err) {
+    if (IS_API) { otpLogout(err && err.message !== "SESSION_EXPIRED" ? (err.message || "Gagal memuat data.") : "Sesi berakhir. Silakan masuk lagi."); return; }
     $("f-pw").classList.add("invalid"); $("pwErr").textContent = (err && err.message) || "Gagal memuat data.";
     if (!fromLogin) { hide("a-dash"); show("a-login"); }
   }).then(function () { btn.disabled = false; btn.textContent = label; });
@@ -706,6 +733,52 @@ function renderTable() {
 
 /* ================= ROUTING ================= */
 function route(page) { if (page === "admin") openAdmin(); }
+/* ---------- Login admin dengan kode email (GitHub Pages) ---------- */
+var adminToken = "";
+function store(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function otpShow(step) {
+  hide("candidate"); show("admin"); hide("a-login"); hide("a-dash"); show("a-otp");
+  $("otpEmailForm").classList.toggle("hidden", step !== "email");
+  $("otpCodeForm").classList.toggle("hidden", step !== "code");
+  (step === "email" ? $("otpEmail") : $("otpCode")).focus();
+}
+function otpErr(fieldId, errId, msg) { $(fieldId).classList.add("invalid"); $(errId).textContent = msg; }
+function otpLogout(msg) {
+  adminToken = ""; store("e2w_admin_token", null); hide("logoutBtn"); hide("a-user");
+  otpShow("email");
+  if (msg) otpErr("f-otpemail", "otpEmailErr", msg);
+}
+function openOtpAdmin() {
+  var t = load("e2w_admin_token");
+  if (t) { adminToken = t; hide("candidate"); show("admin"); hide("a-login"); hide("a-otp"); loadRows(false); }
+  else otpShow("email");
+}
+$("otpEmailForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var em = $("otpEmail").value.trim().toLowerCase();
+  $("f-otpemail").classList.remove("invalid");
+  if (!EMAIL_RE.test(em)) { otpErr("f-otpemail", "otpEmailErr", "Mohon isi email yang valid."); return; }
+  var b = $("otpSendBtn"); b.disabled = true; b.textContent = "Mengirim kode…";
+  api("requestCode", { email: em }).then(function () {
+    $("otpSentTo").textContent = "Kode dikirim ke " + em + ". Cek juga folder Spam/Promosi."; $("otpCode").value = ""; otpShow("code");
+  }).catch(function (err) { otpErr("f-otpemail", "otpEmailErr", (err && err.message) || "Gagal mengirim kode."); })
+    .then(function () { b.disabled = false; b.textContent = "Kirim Kode"; });
+});
+$("otpCodeForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var code = $("otpCode").value.replace(/\D/g, "");
+  $("f-otpcode").classList.remove("invalid");
+  if (code.length !== 6) { otpErr("f-otpcode", "otpCodeErr", "Kode terdiri dari 6 angka."); return; }
+  var b = $("otpVerifyBtn"); b.disabled = true; b.textContent = "Memeriksa…";
+  api("verifyCode", { email: $("otpEmail").value.trim().toLowerCase(), code: code }).then(function (r) {
+    adminToken = r.token; store("e2w_admin_token", r.token); hide("a-otp"); loadRows(false);
+  }).catch(function (err) { otpErr("f-otpcode", "otpCodeErr", (err && err.message) || "Kode salah."); })
+    .then(function () { b.disabled = false; b.textContent = "Masuk"; });
+});
+$("otpBack").addEventListener("click", function () { otpShow("email"); });
+$("logoutBtn").addEventListener("click", function () { otpLogout(""); });
+
 function openAdminByEmail(email) {
   hide("candidate"); show("admin"); hide("a-login");
   $("a-user").textContent = "Masuk sebagai " + email; show("a-user");
@@ -729,7 +802,7 @@ if (IS_GAS) {
   setTimeout(goCandidate, 8000);   // cadangan bila server lambat
 } else if (IS_API) {
   var pg = new URLSearchParams(location.search).get("page");
-  if (pg === "admin" && ADMIN_URL) location.href = ADMIN_URL;   // dashboard tetap di Link Admin Google
+  if (pg === "admin") openOtpAdmin();   // dashboard admin dengan login kode email
 } else {
   show("demoBanner");
   var p = new URLSearchParams(location.search).get("page") || (location.hash === "#admin" ? "admin" : "");
