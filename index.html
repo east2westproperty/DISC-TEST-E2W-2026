@@ -4,7 +4,7 @@
 <base target="_top">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tes Gaya Kerja DISC — East2West Property</title>
+<title>Tes Gaya Kerja DISC | East2West Property</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -132,6 +132,21 @@
   .thanks .sign b{color:var(--brown)}
   .sub{display:block;font-size:12px;color:var(--muted);font-weight:500}
   .tag.wait{background:#f2f4f7;color:var(--muted);font-weight:600;font-size:12px}
+  .plan{margin-top:26px;padding-top:22px;border-top:2px dashed var(--line)}
+  .plan-h{font-size:20px;margin-bottom:4px}
+  .habits{margin:4px 0 0;padding-left:22px}
+  .habits li{margin-bottom:10px}
+  .script{border-radius:10px;overflow:hidden;border:1px solid var(--line);margin-bottom:10px;font-size:15px}
+  .script>div{padding:10px 12px}
+  .script span{display:block;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:2px}
+  .script .from{background:#fdf1f0;color:#7a2a24}.script .from span{color:var(--D)}
+  .script .to{background:#eef7f4;color:#0d4f42}.script .to span{color:var(--S)}
+  .weeks{list-style:none;padding:0;margin:4px 0 0}
+  .weeks li{margin-bottom:8px}
+  .weeks label{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px;margin:0;cursor:pointer}
+  .weeks input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--S)}
+  .vb img{display:block;width:100%;max-width:420px;margin:12px auto 14px;border-radius:12px;box-shadow:0 6px 24px rgba(83,72,64,.18)}
+  .vb .btn{display:block;text-align:center;text-decoration:none;max-width:420px;margin:0 auto}
   .demo{background:#fffaeb;color:#93370d;border-bottom:1px solid #fedf89;font-size:13px;padding:8px 16px;text-align:center}
   .demo a{color:inherit;font-weight:700}
   .hidden{display:none!important}
@@ -149,7 +164,7 @@
 <body>
 <div id="demoBanner" class="demo hidden">Mode pratinjau: data hanya tersimpan sementara di browser ini. <a href="#" id="demoToggle">Buka dashboard admin</a> (password demo: e2w-admin-2026)</div>
 <header class="top">
-  <button class="home" id="homeBtn" type="button" title="Kembali ke beranda" aria-label="East2West Property — kembali ke beranda">
+  <button class="home" id="homeBtn" type="button" title="Kembali ke beranda" aria-label="East2West Property, kembali ke beranda">
     <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAsQAAACACAMAAAA73Y/iAAABIFBMVEVXTzBRRj5oHx5qZWTuDw/2fgBRRj4AI1UALkfdKCdVTEYAbGr1jQcEUIgALUf3eADVJiYBLUdSR0AKHSHWJSZRR0D6pQX++gAAAAEeYWj4ngkAAADyewABUZe0ISPyeAH4pg0DTYWlmjAAc2MDTYUAAP8AdGOtNTUTbi////8AAAAA//9bHlgEo1hkPVteiEeVNEX/XV00gVKxaAkA/wB7kzuLRDyysxOSikRVAP+jAFWqVVX/wA+qJCuyZRQADI5TKTqgYRgAqqo8QDkAf/8A/399OFBVAKpVqgBVqlVGhk6cPTegM0GqAKqASEGWmDSDgkn/AH//AP//wgAAAABTSEDXKSgAdmRSRz75tBIEToY9PT1RRz5RRj0AMElVVVSARQ+ZAAAAYHRSTlMangYQDvdwG+rt5gv2+qIUoV2eGF1fFAJf9FuenxUJYaGj/lhbAaH+BQHKAQYH/v7+Av4LAf//Df8DCgP/UpQLUm0DhgICqwMDA72pnwP+ZrACAVAA/v3+9/7+BM5N/gOtaUZIAAAszUlEQVR42u19iWLbSK5tkcVQlmTL2mU7jp19z/T09npe98zcmfv2faMSOqTC//+LB1RxKVShKMpJum1HNdOJI0uUVDwED4ADQCT7tV+3fIlvfgeeDR88GD4zHsB/9/bI2IP4tqwHvWGN3d6DB70HNbR7vdUeHXsQ33gT/GZYGt6nTx8Z6+nTpw/Ub3pitQfyHsQ32ARrmCJ6jz4e2evj0aNHT5bqib8c70GyB/FNhfDwwdMSvx/dhQ+fDh7+PwTycg/jPYhvHI1ALw4Q7ANwDeSPp3+5engGOF7tacUexDfNCGsEf+ywTg//evhQmeNoj5U9iG/IgtjZA2QRXRCsgD64+qsyx8d7Y7wH8U0hEg+6GuGSUnw8fXx1BTAGUrHnxnsQ//FMQkP4405LGeMSxsu9Nd6D+I/G8IOnu0K4RPGhgjFw470x3oP4D1zgzz09Otodw4oZnyoUI4z31HgP4j/QDPcefbwOhLUxPnqsUHx4tjfGexD/gVTi6LoQ1pRCo/gK4hS/7FGzB/EfQyU+fgaGTRQDpVjuYbMH8ed83NBcWXcq8VkQJigGSnGXGYU0t1gUexB/6VUkm9xcIik62eEHn41hxYu1dweUIrmzaegsia+xw3sQ77bFa2OlmyTrkqPz0WGiW+uA4tO7j+IwCXbf4T2IdwPxIjX3uMsW9zg6jKg9xTXApX76uBXJBoofQv7ujoI43oP4xoGYwTCILE8Hf/rzi/f9Zr1/8ec/AZjbcXykc3favbubSWgEcboH8c0CsYNhMKclft/TVSL59GNrGOMvBoqjPYj3IP4dQAw+nYlJRPALxOt7z4Jf9Adt9rh27q4e3kmR8R7ENw7EiGEDgKeDP7/34ve9Bne/Px7/R29uD66CqwbFd1BjvAfxTQPxcDg0jCoa4b7fAr/vj+fzCNbbLIm8Yrejj9/VKL6L8eI9iG8aiJ8ldXz46PRPbQa4Pwb01q97k3g1m0aE4k6ieA/iGwbiYYPhj4MXfiM8npf4DS8uohCNMeapk6csjI0IxdXVMlruQbwH8VcE8RCkl5UZfuGnwuPoIkmi7yOnLxDU8/MeXmOKHy7vmjJzD+IbBeIHybBCXQuTUEY4uoj4arwhY4xN3+7uEYq7BeKisP8ddjmcLDJpvTDrlH0vyGZJ/kU7gPjZcKjJxNHpn/ttEDbJsAtjVvz2mEOxKMzl3Z+sWS2baKxw+7mRmdh5h5OsEHccxPjJQcMkxGazkRL+DssH2xGsnxFKfKVeGtE2sNn3S/Dp+JpQvVvC4HgXEJdk4mjgDUkghL9v/1z/ntFdEFZ8uPzd88/4lTPcqw2eHPhBP9Bph9WJgdfIkIH1nbPEQiyCNC2/DvwQxBKfGbXdiGDNAPVxkOf4UvxvkAfxRnSw4aHYBPlavShN1YtkfVBTxWaDuPCrfrZQiTF8l4pGhM4XMcT0tgLOkLOhKV6Vvp1QF3t56QofptAqVMt7ZRuHkkIye7UIBuv63Kxht6S7V66JgR1W24vbnAcb/RnDbSC+nSo22BABX3dtrzwQXswXUp2ggHud2rEw8e6Ger9B6r5oYZr/t/oOHKeWPMVcM4NMlApiD5Xo9+dIJPRn13YfrJQsFcqyMK+G4dOjFlN8pU1xgeqvtFp4eb1lvyygr1qD2LMdMjePFJu2ED5YGLt7nKpz46eG8Ks4YHY4FvX3T/RWooqNgljyO3yjQYyQmsLXSNfkS+t/emCM17QQQW24zdel5YbF/vudCJyToo4B9h+PrBEVpEpwlpKDrwfmSnPRGNCnH1swjGa4osJ4hmWcDzRwBvBBBb3ghi4xNmLFKKJQt6gN+QaB56vm9e6knufYclORSLJXqb3F+h/pVPrsRAHAT1N7h9flDsvSUGS52uHc2uGc7HDw9nZYYqmMHWdQEdoBj0UJXGDNv6x6NN94PkGc8m+n/gg2+sJKBmvmCrFfYhhQRWV9GG7McIML00JJcpvtlVeEYYoN1w7FxQoqufl5ct7IboiZ8/gjAb0aZHOrD9VeeTYrDXyEYpP7T8tamRd4ZZZ6dtVcA3kLQCzRVrR+DbB2DtXfBGn7i8rzETJmHM2w96X4i4EG/2C9feVWiNiHYTDDYUV/hf3Z1c9wrbagmETZwLfTqszAMqAsmyBvFbOmU5LtiOsPUui9atlnsBOvOCvRsmV4uEGseFuXHb4NIH5FOSf/tV2uv2Vv6+3KRdv91YdjuFHKHUEMMYUWPhwlETVt3NnaUPfuqTf3XJriwuETHEBz8s2mzHNCaq3XxpZttm5z6l4WRRa0Gxg8ZA6eYZbfCRCD9Qm2WtQUd8oufFt3XDkleNFKDDrAH92knUDcU4aYxzCoJJILYto8t4DY/KjPEsu7e0xMcX0PM053wpzvjfllU4+5JhZ9mvElF74bV+Dw4WDrPVJ5O0l4N0CcFEGH72E7zLjBeQcyod0EgmKroKsN+7uAePgMxGtHf/JiuPboRN72LYkt7r15dOSLT+iMR0a/jHW9apfNBlTMRWFz+gxZk4Iul7tzB+hkYFK4vd4REBfdIAUnglgp2LVpV1MMZDMkJjy1oZOyb1fsAuIH2K9q8H4LhpM2DKvPYfLiYTI0UGzxiYerYx1VSFsTMTKzL/aAwbAgTyk9kFAEnXeYoFik9o6m3A4Hyd0AsWMWjW+b2r+wzMyGubZTH/7rcypl7tlcc+dhhzEntROdeHR06g2tlTk6+WYrHc/DQnprRA6pKV46F0XA9BtwtsMx15a1DnTa0uUSaSv3qrc4DHwvImc3leoKu/Ugzlgk5kEwVZFDC5NwsxRmTMMXw2GuetHczmPryWkQLKZBGalMaV6uO4ifYbKOl601Ph185mDrDWdhQmxoOnc0yAbFz0t9xJRyICvyEzDvELZQ4rTkGxCac+9YcG6mKslpnxtAZEOYUueExtNpvraCwWi974RjJx3+CpnJUgsRD+xrPzCMVHP6KvsLm6VTz2s3yN7c7sjdNU2nm7DqQaPTS6mZExhsD2KWIEYZMU+I3zcYfmXbtipBRh6yMtANoThqKkbLtN0x7KQdVwi3RmJcP4zc/ytLLXPHgduEQueZ4sAOEQaVVMW6rCDkIs0kf31y0rsSYntpOR3pwrQk4WJg7RQxxSq2WcbOg1KWotRDgYu75hYqml/ZflQiFtMKSVKBoYudUMmOnyDRcerLcVzwaYc1y5ws7t8bNoTC8uz+qvmEHeG1YmeC+cRZa7ou9ziEAUnibeyLY1NdPhSY5FVJqE9Oqu4HcC4zfz7E+EA3OWNXWLoPdTMMpSGBEpbzlpPBsepeBHRgY+lVQhE75qeMZYbJwgRxbLxdiFpDUYb2y5QV3AVx0Tsy3FCnxgr+b5mZYMlEf9z4dE7kCT86XHWBfdeQrMreyjyrZipOLiN3kw7ufcQO7BYBZRsu0UsxUm/oAgs3b5+HrpOIUWnjvZSATWg5lSY+s0DtZZDTbaE7PM1usiWW5NauOK+kJqKwTvuCHGYBeXV9s0LBSFGA11YUSjILvgX12UqX3KSI8IaoPbFVnTJIbd9nY/nuCVfQMeAxDKVH9KprYFFnbKlVswK5Q6MvIfXsgE9EjiUI22Jn7GUCu0W2SrFbSTCq7UthqSyt6yOuHe7UpMpUrKdgjESRZq/iDpnxGwli6mOBriZ0c0mvrAgcVVGIkn1ErDiCGr3QIWx4Mp1rHA8lpiSUaqnYOD0xRBFOX3gI8QXJAVDTJiKtjheEW9A3gDjbEVOkpOIT0QrzHak3ChzZTlZpNCVFsUhTCld6x9JXbrElQ1LeBAQ1E2HE7nCQC3k39MSUzbEfHXK0A+siLaxSAfYNgCVYVKWibDnxcDKuwgEEyuFuongAMe/VzaMLVrORkkS6MC/n1M5GDA1xMQWxik8USeCN2GZs6iylX0HQiLvmGlY4e5PMOGkRPfoCj0rDIXwePLOEB7cXxHix87Fc+n2pLaF3wqJNPE13uHphTm6roUcJu2Nlx/9JFp7oml2GFK9dDCOLJyFq+gYPjGYsJMaGKqCIIsCSivhCekFhanZk7gJ8k6ZscMeKaqzNt1ZbbBE2wdagyLtT2ZF3iaMIJ7GadCw+pOivdC85PVjxhQpF/3u/PbpGFYoIFeGlrvYNwugCQEFc5Tt8H6/g2YT64iH7JPQTpGXBlYsg+J0h52aAnoSkMedNIu9woagkbAJ8YuH74OKapJ/G73LpoCVFnWb2RUAc8elm19IL7dU7+oWgBcTPGlPMgtjKtyVGDIEY6dTElmAph74NCCu6HPiudSktylbYxh+Zf3hnQWwFuyBAI/01GCkndd2xN7ZA2Svd4lSLH7eUVG8HccSDGAzxb2zFQ7Bp8ZE4f7OWUNBshybFlm9v3qtIAjgn9yVysVPQ2YqMVPrNqXX94F7ENAC+UGC/qyAO1ltZF5P956sXMnOmRsGmtBcquGnZibJqpHUORxcQz3nNxPddN6Q38Dt2WlzEg1g3yRS+IFtomljJhpMtyqGivZavmHsxLK1z89YRE6k8H2Y1sjsIYuuO1VLgmtEwbereoSVzmwvts6PfwQkd6YwDviS6PoiPk3FHRqwP6F4zYdqmlRzWNfwWnVCZZx0VZ5N2GyOeOCW8u+YTRNVXpdsz64B+EAsSjs/coJOqcla1jvLOgbigX38N/U8KfmUFzYmQPEQpphCLOMA1DYI43lRyCErsyp0RqVvwWAk2svC6lnjM+HXjJOrc1CGg37BwGgs98oF4ZQXcgZlVAQFy2wFkxCREXrDVdSg/ErYys+XcZFNqKEBpJRiNbKprnD3hpNsL4s3WEkfW6yE2O9TCHSvJrGRTEOrlQCz5WoWywN/IQu8GYq6DdtSVvVt3JSYAU4vZbBArZXxh3aveutplgPZLg3WkRnyCAHagi/DJuRmsup4bdWkUlN0Yv4xxthcX2L+9ICZgmkLHDt8S0rq5ZWaVdG4piesfBkGcMiAWcuBRnJS8ItoZxEAbXAz3Xwy7WuKCugdT98b7rNIVH3IghrZJAZPxM/XAiicQE1l/C+lUkYa2pyj950YEThhDsHUOSiE45XsofGkQz+o/vnacmOx727KUlZXvHpYaFFYJn6ZOp4R6Zxbe3gDrfCrczllbQXzBBSf6g3eqV2sXDFN/ftHSMNYF8cotLQiSss1OsKZBtdjVY1oRsfK7EcchbV+UybQV4mocY3ea7DNAfHIf/te+o/j72f3fG8S7rKDSo2XxTgdodqa1cCxY2AGlDiBmghP902E3EAsiqk7Z6qGqZvTIBvHDKkhA8hUhXuEQszQy9rlUJc2u6Ezk9JVRcu1zU4PYl2MpLUUsPift/HoGAJ0lJyfK2Kr/n5zAY+V/+Af8Ojl5PTtR1hh+/fVCbMH6eiuYlX7xjgeod0ZZpJaGK4EVn78WiPsvPnQEsa34ZeM0Zb7jlAexXaumauSo1wE84RUtCBBMum5afrXrGph85i3YoUX+s2tbYmVh78/un5zcn71O7r8GBOPP8NPsBB+G/9/Hp5y81o/Dg18RxPm1tgnzovoQ0x032tyZjb9cA+kLCLmLnTgxY4kH3UCc2eGSwBOzhqYWlihegTjitIyx63Phh86slIqbEaoCb9cGcWj6lGlb6a5pJ3YB8cnr+/dfIzqBNNzXuIV/vkbr+xrxC1Ti5L6mFPhLNNzJDQSx8r7EwO0nVRUm8WTB2Jmw1YynVjVfFxC7jt3phydqDMfWudG0PjX3RVMhaWfOn6kkQFG5nzTp8JLqelKNLprp18ZgNuWk0tNrnptB0zgoDFIva0tVHxF5PRDfR9KAZAIgCrb2RFliMMDJ7DX+DaDVIFZPun9yktxIEGOvSxEw7e3aK5/NnYFDxIPW6rlN8nkgfvHhw3MgAVvWymq4ySvu644AToRNt1BR8Bw47axk6iin3w5IMllHhM18CCsUvgaI8U62mKbe7kEp0Q/sAmLt1CmeAKY3ua9+OJkhiO/PgDm8BhzjU14rPCOzOPl6IKZJoW0usOEMD4Rbh666DgaLzWIBtXZxDMXSbrMDujMCe8KmPhynJjW9Doj7AwTxT1t3gbDzNPUnLlVnNsevq0Bs5zs2mMakmY7Q4QkBxmwXNAopORB3Pzd5SAStm2na6qFfyxLXMQpNGU7wZ0Cw/ht8ufvo5iWKKmvIn/xeIbadohO2ilO1p5O05gNSIIN1W1+RLKk6InsaPtaNCK8F4tMPHz5socQy6U2twtHYe/aUqPjUC2LLlVJJh9zJ1dMshkKcxSZkRSeuyYmFJcsOyxJy9nB1c4KvleyYndz/qiE2mjlT1fbd1gCjoLHV9ER7MpEaO1ErpsRmzaSdLWX2RnfodlvWgO/x6jPohAbxm1Y6bHMiriGEKZ9w/bqrwxXb1Qv5xCY1ow6R+yx8kuCLQiimdjk37g7LqtO2s8O1rPbrgfjrp50Ji+u8QqfP40AwnZ6xsjZoBXEpwlS10dwex+WZvw6IX2gQD1tF+7Q8FC/FrGW02JChxE10orBz8yQSUdm8glTTxFZAd1GnkWjaWXY8M9DzPuHG1WRiwzbzrwnFHdFOpGH3FxfoZBPxkG+QTb4NxJUiRekvbBznw+i6ITaIEsN6krxswTAJS3AdE61AMfQrPPSDWBJ4YtIut0oubNah4jxTWpksK3/hCxYf68FAbzgcp/J2g1jSO1m6CbPug3xomtavFOwA4loiKOKprW8rvaxrJDv6/wZB/ByYrHdt1s67tV/Ivz06vXJB7GmTnQtBMh0h2xAonOXE0ZNc1R28XBZfohrNarBhSAhucaFoTnWsnTfKLoARXilwNxBX5EPYDfrLLd4K4u8d7QQGJz58aEs820lDrhc+5RPRo79wII54rZ8wdJcGKCjrWIiUkxjb4Yn8SwzPlBkzKCXIbndlR0alW/kO+1QE27ujux2Mt+wMlvhZqfCuIHZVbBrEQIpnHil5YLezl9t0m0Xy3GUT1egOu8gCgmw5uUAa1mGqNgcxPyvBrexKvtQsvA2N+euvfWtBTEWw6XrL7LKCDJzxFEYyU6047BX+TxUw9ZGdQNy3k86aFA95LmX3J5qKrcZumfzvKw7Ex03gm/AJX51nlrJld6nZl8aOw0/bP13BD2H0uQK0eq+43SX7wrqfRp0nJOROtwO+rMkXJ/YbPZm7zrMFYmaLL5zKDg3i0yEfWrOj3EGxtbB9FS0Pr9ossVs+6Lb6a40Bm1ZEUjuxFon8YpNJKethQSxvUfOUoEPzlCoTL5JdQSytnGCjYtv4jTEJ/u8CYiZMrPjET8n2sTdxh6r2ZXLGYBjKk37xDI9J+ciPFcXwNKqyShZ8XWbKmSuumV60oN5q1caBeHGLJorSKrt047tpZXj/3TTxKtmlKULoShyziu8F3hGCFog5OpEuGBDPeRA/d/iEdFWKm2R7CchqxRpiyHWsfN1ijK8R+cPTho8lvfMPUn+jhAIpWGxT/vVUejgFrdQtCyZDK960A50YznpbntHzr2oS0bGxcGCmvVq5Ac08px4HXaq6GmPQlGC7ojDuH0NltYAWZzRmW0vGujp2TKC4BDGTeY7XTjvb37afq+NkyRnih0AzvK3ReG8j86h77Ci1pQrY+Dp+yUAPCzQTZSjDjEMfKTYr/SQD4i0Rc6ooUe/X682EQuAq2tWcHv+43D7rnQeyYDoe6MybdDsDJuXIroAPJrHTBTNXE1vW2Ommr7rdhNs1ReQciK17a1iQZshcB6AKxJZrh1yTYjjo5vkfrzhDXHUAqkAce/QMQ8tV4CRPznzMtY1id5tlUo6ExqFhwvgYaTXMlemaYrYl1TUoDojpqL2wjY/3JqPRwcFo9Ky53Dsb4t5MP/mYLJ8ldnBcNtmm7kOq1dyZFb6t5vqpwp3Q7U/jNCpV4TJHl6BBLPRrq5HRtPa2sJpIxg2IueFCTToqcWJsFYifD9/85G+Gih/Cs2zJJsuIr/5XQ4m9VUFOPyFmdlrqNEjJKHfGc5PRc4NfXcSGyl02WZe0VGVjHaTZBwG0dZJpD2l3AxmE7g5zVhgQjAD+d8E/zy/Pzy9hHbtPO/CuUS85vrw8v2euw7P/1HcHy4/nCOGIFKLWV63rp2slLHx7HD+PP26MEgH9W7ubiooxC2obse6DATEhynoSOb6bVg+VE5+txlfM+8HNE+p84QOKck46LCs8UYGY6CcKt227b95TGrykZII1xI8fUEPPjRdz/NCCiU8wpFdaPXXRWLwt+9KUXz00z00V6A/NTuL5QmuAVOQpwhfRYgbeTChzVcgoKt/Gc7OaTQ5GJz+ePTzEpRF4eHgOrDaiIP7Er4NJsry8d2ivy3/b5xuczuteOCdaaS8aguSUBm0ak5DJYGATjsjx7ODhhbC6tzEjlOBkRlkY2F1TJO0eTG5qURVwTm2BWzNYYTBNQlcCNPhQm+JhwyWccpTWmVrSCE08ZA3xf02+3+I0Ym7ZjR1sZRPMt1Ytv4yKe6F0U04POPtCxQ4gxotoF4XqXYXlhJMdDgZcbCQ67o1GMSL43j00wmdLWGdnZw/PrK4LYIk5BH866CWXFfhNSwwg5mevAIzLA1MQu1YB70ODHNv4xItgMHDmJKqRmfbsi1RV0Cp5G1y7wjO5fIMjJ2KnhBz0g7GenGFXhcX1ZoRuY6ZgAdp7pWnRII64jB1lxVmHGbMsC1jxXt3VYyv4wXRyZSOQ3LOYVmDcx8URYDGWHeR5as9PQgGRdAfdqFY2MFZFbKb0NanRMseZ1KRetGh22PYRoiT7JyL4/Ew7Zr9G0RyWG0xgQQxcopecuxBuBTHOEIoYEEfSV/Sc8rYqYE+DRqNqZGVqpdzpPtL7Lik3E6Beg1a0hegLED5hgPi0McVZcC0Qe8JrV1c/WG5jZDVlIx3y/e3HfSXWTIduIgxOU+ZCCH11Y2UjENLPQrSNFjFvifZX+DFJLgHC52erBLA7Hpv8FTrqzg1bzIP40wTs8L17O4K4RPFMk+L607/iS/dTrshQDTVaVfPgUu/YKA/+NzoG5evq4Zz9JugRciOIajarbnYWn9AqNmqKw/aJuF4Qr3xk4ufTd636vmpqWrcho67/ZLdesutxGQagSkc6F4UERcRnG61pxZwlPj+8B8zhYj5+r1AL629/u7iIFKT7/YteaIOYYvmgd3yvBrHNif0gJq3JSP6tY2ltat4a3+b8LFGayXbCuzv0qpia+kO5xRLbTYC0npj6dsJK7nQF8S+eyMQhpFKYJpVbBi/yz8o9qYxw2rlGdFqUfcU6F5ulZmME0fIqG8RLdMjOlxfRWI2nimY6zqYCDpNJb4bDboYuiJv1CQzx+WENYWKKL9+60QmzSSQ/oJyJhnnrYz1hTM+2SiZH0XWP8zI04Y1KWSnZKBo7lR2Vb6erlIS3L04riH2E+Oo7Tl8U5m0jZjwDtb21faqtfbcrL0g6TWCnYROzvWnemU6skAmcYVQTJ78nvRFF6SeEcs+lEwcTM0RcG+LDe5fHS5KyqzGrDDxlK6YpFnRA0nZkpVYFmuQmZVpfPZNc2rmbMR4I+wa8BcR25tkAMYBtdm0QLz3RtavHwLbfcJ357OhjyFeVdNJavkrexl3MCwDyVX3wolt7MULWC6+kwwHxcXJ573wJNgODXgDW0ScIFYMB7s3+ef73v/89nmDw+GDyowNikp++rDFsh5YNEFePGFRx3Ix0E9w0li0nlZ6OmX0i7J1d2P2hNIgzrA1tv2bStW4LkFD15xZLbPEJE8SaUFyLToAdfughE7zQU/DdFy0QW9GzPGvpjCF2PDeFDnFut8P06poF3UAMPvT52QUYx3mo0DpCBMMfo2dlxBj8vfNgdDA5dkDcG1Z2OMTwWunIJZitXpUrOjZBfBFdwIpCw0CNm8ydG5VUkV1fo41U5TDtlFI5wZb1PHI1A4WzxHiUcoRz6rP5QWjt8KuWtkzlFtNG20Z4QgeL39hDOrcbKolWZ8Vj+OoHT0cAi0/wejBhKSPi1lEEeKP0NkFRt8iMvousYZz6XhPYAmonLO21xBpn42hyYIbMRpOLaI45u8uzhwDmh3+vAqQmiOuVNZb4XOedI6bAoeqSDrAdN0PdEh+IVY4tbTGrgt9dd6f0IxCUlxrETWePhh3KZCanKVNHntZ5QcEJKPlzUm6x5dqZnl2tZhPTrj6PbkLgtcNAiCuq3Rrc9fKEjaXCbBfOSB9BQCYxFay2ra4hT22DhCaGYzletkUtcQJ2sR/1FItQThoA+B9/q4lrfzyeH2P87VLLKLbRCcjxlQKKlQ/EgOJ5BxCXN6EyGF7hq/xSqhVoxhZ4hnFZpFy1yk1Vd21VOFI48+cz0jilKb81XgtZqYWvS8SUN9uVJbZCxYRPNHG2HfoSwC75MPyzr6tFZmsTfFrYdIfZgEokkZvR4Sq+mKq9zvgi8tAscE6bTnkBCtwKThA39ZhtgnigEvMZQrgHeWewwZPZfKwiCCBxgNUvc8RnGEP2O3ZnRnDi/FJb4mMR8SAOO4JY3eYzyNGk9qwHbN8eSW+pHkzrIPQuQKutGyCEG5jfUa2FcCpqxCaemmG48s18+uQwzl3Fw7TOW39PXTvCJ0oU79CXIGyzw49pPpvuI8ysL9d0Kvwz/oxnbauz1nLJTTx1zs0i9A6UKZS+SkDilTjMQSx9LwlVVrqxK9WFSOalRYBhZBIg3gFjjMhUoeLxfF5zVbCbYwwt+ENskOtYNmHie2Xq+lhnAjlL3IlONMiC/C9mNXHhCBkRttTEVa2SxAJywDH8sdlI0f588wrQQJYI8FihXb9ZywnFjLbZOi0nzbNCM8rWp3wCUfyvuyldV764hMJwS2eWZhxamyp3Vj3p7axbsw/1/WGrEP3TBSyxba+1ZDXEU7pRO7xQO9w21E4srB22iCRiLJqgeAcjawDhSEFYmdyJcvDgz54OKMyJJaYgHlkJO6WiQBzDDdUEMa6QADvcAmJ2fNG2fhT2S8yBaZm5Qu619hjnTG6p1pVwxWgLFpcTlzwjGWl8QqHu3S4QPk7O2jD8fKejfYlV7H5u8EWZ/UCxZYfDchIWXCn2DmvTOkIfDd06YLlAj1WkDQMVhp+HgeL5vE0A1Fue22lnBPJlxITYEsM6GSOxWkgYihxrNbTsVJ9YvQQUgrvXM6rxKWGohqtsvcfL1knbv10YrLhv8YkPnTvH61SzJ09XYhgO9vL3ryqTUu56bvSrBO6w+PwdhkZIgOFRD/SVyCjQCwErXKY7Dg7KaFvp7T1o006MEMWuhg3cvIuxZYkVO7E0QFtAfNNXWJSWvXD2mwQoHD7hq+Dn6jj8Ll2J4ecdGnjf1iX8OwzpAcDwbIJKiNEzbJQwV9RY+W3/0lPlHasQ/LbRQRWO4C3xJzhKcnmPgTHkURoQj9/bDUUiNu18lxZN250yKO4CY2ASXipRYvh0OLy7IG5dvYNRApkMgDJSCTDDilcAhJ8tzx6eqyqNc5BnLoFggEDCKwDSovhjKOuwNcUQmhvXILb18X1TH3dHQUxbATl8Agzoy60oXkG+1GuGMT6sr4YvzohDeTtAPEEMzyDApjCsIhRIDlaA38OHsLQoDXTGyYRaYpXcM5Yizro8yQTy4b3aFDsghjf87c6DGJXFraYYAmPtKEYy7Ifw4Q/lUd75DwIxiXJJ6oPVq+B6dMiEGfYp+WMRh9lo5+p5iyIkDnZz7O4On7lGn8CrO8B73jiZjZQZBmpwdnasCezxanl2rnjC2dLJ2M3M1ZtlxzrNoYBco3j5a58HMRr+u08nkogEixlT/OG0hVIc454ufQ5dRSVUY6E3O7T36BKTRq84/BLH+sprmEw+TXoAyAgghfVzI6WrxJjauJaeRclKFc+pnJ2ZsfuJMRqlxKKpF234hA3iMR10fFdBbOXtGFOsjDEH49USDQdY4b/6zPB3HRxEkCBUSYx4MyN61zoJspFOCBiihoNBbg2tBe1efSzIahja38BcZc46ah6emrV4MFvHeDJ8hrA+NsQr6qfFQbfmBUgkPn3qgU8HXAKSFvifioHVeOsr6ro8QzSuKIj5iHi0gqYVSmZfqSnKU0hBDAel2fk7C2ISLO5zphhBCJxiSF05jeAzL5EAM3zaJW2S4VSogVpYa9yMHQFJxaB+fGMZ2eladfaAPxbWdLm1+5oIhReDakFnzWoIL6Sy67dIp3UBf5KrT7QuX6TlHEqXGpAK102nJNVMwRYsRYlhtMPhXOXsyiYRc2WT57+uzo4RdB4QRyuzsQRUgJmSINcSY9G+3Xni7oKYRihOeRQ/f4J3xv8C9bmr1XHZgKYVwVePf7AkcW0NyGNcAeoCN03HFOgCUD6eo47EUPxvVI055NUWuVI/vTJAnNfHqsuvo+ZY6ndSl4whiKuHgwAPFJUCwI16dKCPFcRvG9zGtTg898s8XE48wlqwxg5f6Ggx+Hy9RgAMwbdfLe3Eln5XtSU++x81J56XS8H3Ikq+FRATFL/48MEH48YUC6g1f9iG4KvH3xmkeriti35udMAVTdufWuYj1OPC0AJVtc6oFZ3OVgaIA/IaWYNYsL3v0spXQ/Wm1bIuaKbkNY1k9KAKrF7Pw459qwC3QIghPoxJD8wfX/RVgQfk7HRMTa85PhpFPgFQQqs5iG9nRCeMsxrdUC/hqzGKhhYPPvhh/MvqDFc7foELG1Z4a95PgVgo3YRA+1Z3J0EQh+oXIWqOF6bEFKwvxB8E5pXjdVMgq0Csj6W4Qqll1SAWotJeCAPE1YPYmHFa1IEHfBaAWJh6DkjjwTvrOMYG1aBhR8cO4rtAJsDBO5ihUQZ2DGQV9WzQygrAeHaObSiOl8lcKSp47cQkccuc679X8yZjd6FU8RcX0Y11db+ac2ekn0+9KP7ww+PHXi+uMcI/n1q565ddLTE05ar6jpSWWNSNiAKzKVEDIGUTBWOJQ3WsxLDEgrPE0mj4NjCfUyhLHDpF1wuVlLb727Xa4hFGJpBM9CYYpSiTdpCwS87OTVna0luyjyb7Hluwr9iEkeyIbn685is6dxWKzdp9N9wGOD48bLPBP//g5vySziAOEXiZA2ITnGiVzRKmQllcF8TYNs8EscwEDftSEEu5oeV9DIh1/wvkKNOdhl3MwBAjmdBOHf6sJEEJhCOUMli1AjpXxXPHu4MY3Lr5+z2ILRQPPrSv0+8ePz7kAPz4Oy5vPesOYgM4JYj/c916NWiq96lVzQIyXS4wrHpZ6qRBzHNiYfSPDeh0UQbEEq+gl1iEu0Mnegz/IJnQhBiIxauslPPc0zUaUKYEXHh1dhmtop1BDAIgRk/8TYLYRHEboWiA/N3Pj3EdHqq/fv7uB/ZV2xVECsRV0kzUcSt1e5fEAFbVFHazNgvExrEWFSdepOmiCk5sqmgGAbEOmWVbQFzgUWPRNsSN29p5TSZUoVKIdnipLG+I4TIVMsaI2M50AqWYx8kexJwt7oDibquDCs6wxDjRrCpjVpZYohhSCCy1qEJsqhfBW6tGL3ctMfYmDaoutrTneBXeVSDeKL2l6oYXWIkTjk6oVrpw5Ldyt50tDfFEEWJkxqtzUJ/15mVl0sXfoAnQ+Dj0tnZ1Qawba6IpX+1BbNYzjrfF2XZbp10kxArEqhoLa6mgnVyUuN1pB7XlUyB+aYF4asaJVWmXOpYoJysoS2wm7CQ3bYH2jveAGMukrGkhHaVsBygrVlGKnm7ncw7gwyI7QOD4HyOou4uaamcWxM5S9Ul8edK3CmJM78y9yuLrYXi427RVrEOOjElSOeTLoKRwsBFkwrAV86V0wmwt0WTs0jXLiXHMvHqLNJZOdRMLYtUvOt6l9lB9AmWIUT/xPlJgvtRxMaQQmOfo/wObXpa7NXMbxGMBUxUevqwCxT+q1o0Vp1apv2g2rAJ7pLv2twNinfXobw1RdFzPu9WFKBCXEomQzjjIQxli1MBkoKrbA2GkWV53oVB9FLXgwsB9GWKTL0vNHHXsYEa5DFN32pLPEmOYWoTJzqJiYMQjFZmYgJBiqeWTWKU0mSGPG19Mwp0Pepxca3rS3bfFZXHW56O4m5yeRieMbdYgrvJkZuwrw8BwIc0WypX9JqG4RFAQ83FiUXl1C8tVawXx7ls7K/N2KvcMZOJMG+UDlZdT4DYEyL0h6C6Hk0mCP8H/QC8/wYEzoFeBRt2zBH66OMZfT6opIJMI+mtGM3yeWjqf/cxIbH8zINZOyJdAMVCJ/5B0Ht6ey8IuGGzixAJa6RqdlxVZjlWbCC3LyZvWowrEsiisY21NdmQ6/FF8RRBjgcdw3tde3fIe6s7mz3Q7FXjg7TwiVlsNWQKGgTXSKucHsvrqKCP49TN4EP4ejVTnYfj1pMwNjkYatPB0RSTQ/H9zIEaTpv2E/ovPiFFAPci7ZAcQ89NVNYhfYVAtEBnpaIU9wgoEMrQvaeBHLTEFsUxWLRk74CR5+DUtMQ5FAvsQZciIzw+BTIxVAWlyAQ1VqNKnAvEIy0g1iLHASVvYAwXQoQLxqAFxTz2vV3fXLEEMMB/1vj0QJ9CMLlLM+Poo9uiPrwliPQLMpMFhUE/02QxMRWQbiEE6UfYqqnJ2JGOHoqLeVwVxonIeKjSBhvi9cvYi6AA0P5mEEWOJRxNkHhWIRyWIezMF4h48gteDBvFEy+eBYR8YIEbt0Ug9+1sDsSqbKDnF4FpM4slOxfnbQawnnpi0WM3WG4D7piXIYbINxAsMQ1RrELsgVo1ayXjBQkU9viiIvwfSAAziX5b3zn6FniZAkucqzRElEWeJDyaTTw2d6JU6DDUHDI0EkONPBp14piA+Opg1IB6qAtXRN2iJdRdHVXnw/v3/vAaE3+1ghiu0ekEc1sFZKlbY6GZeqrNaSETxU9YSG20a65aaOBCltsRhEtBcshfEMk+vDwYlYzu/t5y/nwNCMbiGyrWZ5QOWgO0l1U8YwyjXZFLTk/rXverXtR/Xm1XPmfWefZMg1rMoVdO7HSkFWuGdIKwb0Am+A5cYGs+xSpRm0JYujp1XCs+xzNU8BQhGk2gO7ddK/lhvncGTO23rBFq+nycgkQcmPFa55uhrnslekiTfKIjVfocqqT/4yhC+3pKk49rtWj+idHg+BGMZhczs2i+H2W8zTkybOZZVMx1hfKqaXg6vg+GMR2JRtD2n4NvVeVrTFeYK+bcoCntUsdj+uXZedIcuot/znH5zIMY4RaRSmv0X22Gsi5e+1SY/Oy7IFWv7G0W/7xuLb3K7lTkGHP+303YWgQh+OdzD84Yv8Y1+7+h7bTOGT548f37qUIjnT8rb43AP4T2Ib3Z7lQqosJ5UC/+hHv5pzyL2IL4VCxD7kn10b4H3IL5N6yeA7Lt3L1++G77EP/YA3oN4v/brd17/HwllGSSCrxytAAAAAElFTkSuQmCC" alt="East2West Property — Powered by ESP Indonesia">
   </button>
   <div class="tagline">Tes Gaya Kerja DISC<small>Tim Pemasaran</small></div>
@@ -216,7 +231,7 @@
       <div class="progress"><div id="prog" style="width:0%"></div></div>
       <div class="timer" id="timer">4:00</div>
     </div>
-    <div class="timeup" id="timeup">Waktu 4 menit sudah lewat — silakan selesaikan dengan tenang.</div>
+    <div class="timeup" id="timeup">Waktu 4 menit sudah lewat. Silakan selesaikan dengan tenang.</div>
     <div class="qnum" id="qnum">Soal 1 dari 10</div>
     <div class="qtext" id="qtext"></div>
     <div class="opts" id="opts"></div>
@@ -245,10 +260,6 @@
       <h3>Peran yang paling cocok</h3>
       <p id="r-role" style="margin:0"></p>
     </div>
-    <div class="box">
-      <h3>Area untuk dikembangkan</h3>
-      <p id="r-grow" style="margin:0"></p>
-    </div>
     <div class="box" id="r-secbox">
       <h3>Gaya sekunder</h3>
       <div class="sec">
@@ -261,6 +272,36 @@
       <div class="bars" id="r-bars"></div>
     </div>
     <div class="status wait" id="r-status">Menyimpan hasil…</div>
+    <section class="plan">
+      <h2 class="plan-h">📈 Rencana Pengembangan Diri Anda</h2>
+      <div class="box">
+        <h3>Analisis singkat</h3>
+        <p id="p-analysis" style="margin:0"></p>
+      </div>
+      <div class="box">
+        <h3>3 kebiasaan yang perlu dilatih</h3>
+        <ol class="habits" id="p-habits"></ol>
+      </div>
+      <div class="box">
+        <h3>Kalimat yang bisa dicoba</h3>
+        <div id="p-scripts"></div>
+      </div>
+      <div class="box">
+        <h3>Belajar dari rekan tim</h3>
+        <p id="p-learn" style="margin:0"></p>
+      </div>
+      <div class="box">
+        <h3>Tantangan 30 hari</h3>
+        <ul class="weeks" id="p-weeks"></ul>
+      </div>
+    </section>
+    <section class="box vb" id="vb-box">
+      <h3>🎯 Vision Board Anda</h3>
+      <p class="muted" style="font-size:14px">Simpan sebagai wallpaper HP atau cetak, supaya target Anda selalu terlihat.</p>
+      <img id="vb-img" alt="Vision board hasil tes DISC Anda">
+      <a class="btn" id="vb-dl" href="#" download>⬇ Unduh Vision Board</a>
+      <p class="muted" style="font-size:13px;margin:8px 0 0;text-align:center">Di iPhone: tekan lama gambar di atas, lalu pilih <b>Simpan ke Foto</b>.</p>
+    </section>
     <div class="thanks" id="thanks">
       <div class="stripe"></div>
       <div class="in">
@@ -411,14 +452,14 @@ var PROFILES = {
     role: "Garda depan penjualan, negosiator harga, closer, atau team leader pemasaran.",
     grow: "Beri ruang bagi klien yang butuh waktu berpikir, dan jaga nada bicara agar tetap terasa bersahabat, bukan menekan.",
     sec: "ketegasan dan dorongan untuk segera mencapai hasil",
-    motto: "Tetap lugas, tetap gesit — closing berikutnya sudah menunggu Anda." },
+    motto: "Tetap lugas, tetap gesit. Closing berikutnya sudah menunggu Anda." },
   I: { name: "Influence", title: "Komunikator & Penggerak Antusiasme",
     desc: "Anda ramah, ekspresif, dan mudah membangun relasi. Anda pandai membuat klien merasa nyaman dan bersemangat, serta mampu menghidupkan suasana tim.",
     str: ["Membangun relasi dan kepercayaan dengan cepat", "Presentasi unit dan bercerita yang meyakinkan", "Networking, open house, dan promosi media sosial"],
     role: "Prospecting, pemasaran digital & media sosial, open house, serta membangun jaringan klien dan agen.",
     grow: "Perkuat kerapian administrasi dan konsistensi follow-up agar antusiasme klien berujung pada transaksi.",
     sec: "kehangatan dan kemampuan membangun antusiasme klien",
-    motto: "Senyum Anda adalah pintu pertama setiap transaksi — terus sebarkan semangatnya!" },
+    motto: "Senyum Anda adalah pintu pertama setiap transaksi. Terus sebarkan semangatnya!" },
   S: { name: "Steadiness", title: "Pendamping yang Sabar & Konsisten",
     desc: "Anda tenang, pendengar yang baik, dan setia menjaga hubungan. Klien merasa aman bersama Anda karena Anda sabar mendampingi proses dari awal hingga akhir.",
     str: ["Membangun kepercayaan klien jangka panjang", "Follow-up yang sabar dan konsisten", "Menjaga hubungan baik dengan pemilik listing"],
@@ -432,8 +473,221 @@ var PROFILES = {
     role: "Analis harga & listing, pengelola data dan administrasi, serta pendamping proses legal & KPR.",
     grow: "Seimbangkan ketelitian dengan kecepatan bertindak, dan tambahkan sentuhan personal saat berkomunikasi dengan klien.",
     sec: "ketelitian dan kebiasaan bekerja berdasarkan data",
-    motto: "Data yang rapi, klien yang yakin — itulah resep closing tanpa ragu." }
+    motto: "Data yang rapi, klien yang yakin. Itulah resep closing tanpa ragu." }
 };
+/* ================= RENCANA PENGEMBANGAN DIRI & VISION BOARD ================= */
+var PLAN = {
+  D: {
+    core: "Anda paling nyaman bergerak cepat, bicara lugas, dan mendorong keputusan.",
+    habits: [
+      ["Dengar dulu, dorong kemudian.", "Di setiap pertemuan, ajukan minimal 3 pertanyaan tentang kebutuhan klien sebelum menyebut harga atau mengajak closing."],
+      ["Siapkan data sebelum bernegosiasi.", "Bawa 3 data harga unit sebanding setiap kali bertemu pemilik atau pembeli. Ketegasan Anda akan jauh lebih meyakinkan jika didukung angka."],
+      ["Follow-up yang sabar.", "Untuk klien yang ragu, buat jadwal follow-up 3 kali (hari ke-2, ke-5, dan ke-10) daripada menekan mereka memutuskan hari itu juga."]],
+    scripts: [
+      ["Harga segini sudah tidak bisa turun, Pak.", "Saya paham Bapak ingin harga terbaik. Boleh saya tunjukkan data transaksi unit sejenis di area ini, supaya kita lihat angka yang realistis bersama?"],
+      ["Kalau tidak hari ini, unitnya bisa diambil orang.", "Unitnya memang tinggal sedikit. Apa yang masih membuat Ibu ragu? Kita bahas satu per satu."]],
+    weeks: ["Catat 3 pertanyaan pembuka favorit Anda dan pakai di setiap pertemuan.", "Siapkan data harga pasar untuk semua listing aktif Anda.",
+      "Jalankan follow-up terjadwal untuk 5 prospek yang masih ragu.", "Minta masukan dari 1 klien: \"Apa yang membuat Anda nyaman bekerja dengan saya?\""],
+    bStr: ["Negosiasi harga yang tegas", "Mendorong closing tepat waktu", "Memimpin ritme kerja tim"],
+    bHab: ["Dengar dulu, dorong kemudian", "Data siap sebelum negosiasi", "Follow-up yang sabar"],
+    bWeek: ["3 pertanyaan pembuka", "Data harga semua listing", "Follow-up 5 prospek", "Minta masukan klien"],
+    bMotto: "Tetap lugas, tetap gesit. Closing berikutnya sudah menunggu saya."
+  },
+  I: {
+    core: "Anda paling nyaman membangun relasi, menghidupkan suasana, dan membuat klien bersemangat.",
+    habits: [
+      ["Rapikan catatan setiap hari.", "Luangkan 15 menit sebelum pulang untuk mencatat setiap prospek, janji temu, dan kebutuhan klien di CRM atau buku catatan."],
+      ["Follow-up terjadwal, bukan spontan.", "Tetapkan jadwal follow-up tetap (hari ke-1, ke-3, dan ke-7) untuk setiap prospek, supaya antusiasme klien tidak keburu dingin."],
+      ["Ubah obrolan menjadi komitmen.", "Akhiri setiap pertemuan dengan satu langkah konkret yang disepakati, misalnya jadwal survei kedua atau tanda jadi."]],
+    scripts: [
+      ["Pokoknya unit ini bagus banget, Bu, pasti cocok!", "Dari kebutuhan Ibu tadi, unit ini cocok karena tiga hal: dekat sekolah, cicilannya sesuai budget, dan sertifikatnya SHM. Kapan Ibu ingin survei kedua bersama keluarga?"],
+      ["Nanti saya kabari lagi ya, Pak.", "Besok jam 10 pagi saya kirimkan rangkuman unit dan simulasi KPR. Hari Kamis saya telepon Bapak untuk membahasnya, bagaimana?"]],
+    weeks: ["Catat semua prospek aktif di satu tempat.", "Terapkan jadwal follow-up untuk 10 prospek.",
+      "Akhiri 5 pertemuan dengan satu langkah konkret yang disepakati.", "Evaluasi: berapa prospek yang naik ke tahap berikutnya?"],
+    bStr: ["Membangun relasi dengan cepat", "Presentasi unit yang meyakinkan", "Networking dan promosi"],
+    bHab: ["Catatan rapi setiap hari", "Follow-up terjadwal", "Obrolan menjadi komitmen"],
+    bWeek: ["Rapikan data prospek", "Follow-up 10 prospek", "5 pertemuan, 5 komitmen", "Evaluasi hasil follow-up"],
+    bMotto: "Senyum saya adalah pintu pertama setiap transaksi."
+  },
+  S: {
+    core: "Anda paling nyaman mendampingi klien dengan sabar, menjaga hubungan, dan bekerja secara konsisten.",
+    habits: [
+      ["Berani mengajak memutuskan.", "Setelah klien mendapat cukup informasi, ajukan pertanyaan penutup yang jelas, misalnya \"Apakah Bapak siap kita proses tanda jadinya minggu ini?\""],
+      ["Sampaikan \"tidak\" dengan jelas dan sopan.", "Saat tawaran atau permintaan klien tidak realistis, sampaikan batasannya sejak awal, disertai alternatif yang bisa Anda tawarkan."],
+      ["Bicara lebih dulu di rapat.", "Siapkan satu ide atau laporan singkat sebelum rapat tim, lalu sampaikan di 10 menit pertama."]],
+    scripts: [
+      ["Silakan dipikirkan dulu saja, Bu, tidak apa-apa.", "Ibu sudah melihat semua pilihannya. Dari ketiga unit ini, mana yang paling sesuai? Kalau sudah ada pilihan, kita bisa amankan unitnya minggu ini."],
+      ["Nanti saya coba tanyakan ke pemilik ya, Pak.", "Terus terang, angka itu terlalu jauh dari harga pasar, jadi kecil kemungkinan pemilik setuju. Yang realistis ada di kisaran ini. Mau saya ajukan di angka tersebut?"]],
+    weeks: ["Gunakan pertanyaan penutup di setiap pertemuan.", "Sampaikan 1 penolakan dengan jelas dan sopan.",
+      "Bawakan 1 ide di setiap rapat tim.", "Ajak 3 prospek yang lama ragu untuk mengambil keputusan."],
+    bStr: ["Kepercayaan klien jangka panjang", "Follow-up sabar dan konsisten", "Hubungan baik dengan pemilik"],
+    bHab: ["Berani mengajak memutuskan", "Bilang tidak dengan jelas", "Bicara lebih dulu di rapat"],
+    bWeek: ["Pertanyaan penutup", "Berani bilang tidak", "1 ide di setiap rapat", "Ajak 3 prospek memutuskan"],
+    bMotto: "Kepercayaan yang saya rawat hari ini adalah closing yang saya panen besok."
+  },
+  C: {
+    core: "Anda paling nyaman bekerja dengan data, memeriksa detail, dan memastikan semuanya benar sebelum melangkah.",
+    habits: [
+      ["Cukup data, lalu bertindak.", "Tetapkan batas waktu analisis, misalnya 1 hari. Setelah itu, hubungi klien dengan data yang sudah ada."],
+      ["Mulai dengan cerita, lanjutkan dengan angka.", "Buka percakapan dengan menanyakan rencana dan impian klien, baru kemudian tunjukkan data dan perbandingan."],
+      ["Hubungi lebih dulu.", "Telepon atau kirim pesan ke 3 prospek setiap hari tanpa menunggu semua informasi lengkap."]],
+    scripts: [
+      ["Saya cek dulu semua datanya, nanti saya kabari.", "Data utamanya sudah saya siapkan: harga sebanding, legalitas, dan simulasi KPR. Detail sisanya saya lengkapi sambil jalan. Boleh kita jadwalkan survei hari Sabtu?"],
+      ["Berdasarkan tabel ini, harga per meternya Rp 12 juta.", "Bapak ingin rumah yang dekat kantor dan cukup untuk keluarga. Unit ini memenuhi keduanya, dan harganya sesuai pasar. Ini datanya."]],
+    weeks: ["Batasi analisis setiap listing maksimal 1 hari.", "Buka 5 pertemuan dengan pertanyaan tentang rencana klien.",
+      "Hubungi 3 prospek setiap hari.", "Ajak 2 klien survei sebelum semua data lengkap."],
+    bStr: ["Analisis harga pasar", "Legalitas dan simulasi KPR", "Data listing rapi dan akurat"],
+    bHab: ["Cukup data, lalu bertindak", "Cerita dulu, angka kemudian", "Hubungi lebih dulu"],
+    bWeek: ["Analisis maksimal 1 hari", "Buka dengan cerita klien", "Hubungi 3 prospek per hari", "Ajak 2 klien survei"],
+    bMotto: "Data yang rapi, klien yang yakin. Itulah resep closing saya."
+  }
+};
+var LOW = {   // apa yang cenderung terlewat bila skor gaya ini rendah, dan apa yang bisa dipelajari
+  D: ["keberanian mendorong keputusan", "mengajak klien memutuskan"],
+  I: ["kehangatan dalam membangun relasi", "mencairkan suasana"],
+  S: ["kesabaran mendengar klien", "membangun kepercayaan"],
+  C: ["ketelitian data", "menyiapkan data"]
+};
+var BULAN = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+function listJoin(a, w) { return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " " + (w || "dan") + " " + a[a.length - 1]; }
+function lowStyles(r) {
+  var others = LETTERS.filter(function (L) { return L !== r.utama; });
+  var min = Math.min.apply(null, others.map(function (L) { return r.skor[L]; }));
+  return others.filter(function (L) { return r.skor[L] === min; });
+}
+function analysisText(r) {
+  var n = r.skor[r.utama], tot = QUESTIONS.length, P = PROFILES[r.utama], lows = lowStyles(r);
+  var lvl = n >= 7 ? "sangat dominan" : n >= 5 ? "menonjol" : "unggul tipis";
+  var t = "Gaya " + r.utama + " Anda <b>" + lvl + " (" + n + " dari " + tot + " jawaban)</b>" +
+    (n <= 4 ? ", jadi Anda cukup fleksibel menyesuaikan gaya dengan situasi. " : ". ") + esc(PLAN[r.utama].core) + " ";
+  if (r.sekunder) t += "Gaya sekunder " + r.sekunder + " melengkapinya dengan " + esc(PROFILES[r.sekunder].sec) + ". ";
+  if (lows.length < 3 || r.skor[lows[0]] === 0) {
+    t += "Skor terendah Anda ada di <b>" + listJoin(lows.map(function (L) { return L + " (" + PROFILES[L].name + ")"; })) + "</b>" +
+      (r.skor[lows[0]] === 0 ? ", bahkan belum muncul sama sekali" : "") + ". Artinya, dalam tekanan target Anda cenderung melewatkan " +
+      listJoin(lows.map(function (L) { return LOW[L][0]; }), "serta") + ". Di properti, hal ini sering menentukan apakah prospek yang \"hampir closing\" benar-benar berujung transaksi.";
+  } else {
+    t += "Ketiga gaya lain dalam diri Anda cukup seimbang, sehingga fokus pengembangan Anda adalah menyempurnakan kebiasaan di bawah ini.";
+  }
+  return t;
+}
+function learnText(r) {
+  var lows = lowStyles(r).slice(0, 2);
+  return "Pasangkan diri Anda dengan rekan bergaya <b>" + lows.join("</b> atau <b>") + "</b>. Ajak mereka saat survei lokasi atau negosiasi, lalu amati cara mereka " +
+    listJoin(lows.map(function (L) { return LOW[L][1]; }), "serta") + ".";
+}
+function renderPlan(r) {
+  var PL = PLAN[r.utama];
+  $("p-analysis").innerHTML = analysisText(r);
+  $("p-habits").innerHTML = PL.habits.map(function (h) { return "<li><b>" + esc(h[0]) + "</b> " + esc(h[1]) + "</li>"; }).join("");
+  $("p-scripts").innerHTML = PL.scripts.map(function (x) {
+    return '<div class="script"><div class="from"><span>Daripada</span>"' + esc(x[0]) + '"</div><div class="to"><span>Coba</span>"' + esc(x[1]) + '"</div></div>';
+  }).join("");
+  $("p-learn").innerHTML = learnText(r);
+  $("p-weeks").innerHTML = PL.weeks.map(function (w, i) {
+    return '<li><label><input type="checkbox"><span><b>Minggu ' + (i + 1) + ':</b> ' + esc(w) + "</span></label></li>";
+  }).join("");
+}
+
+/* ---------- Vision board (digambar dengan canvas, 1080 x 1350 px) ---------- */
+function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+function wrapLines(ctx, text, maxW) {
+  var words = String(text).split(" "), lines = [], cur = "";
+  words.forEach(function (w) { var t = cur ? cur + " " + w : w; if (ctx.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t; });
+  if (cur) lines.push(cur); return lines;
+}
+function spaced(ctx, px) { if ("letterSpacing" in ctx) ctx.letterSpacing = px + "px"; }
+function drawBoard(r, info) {
+  var W = 1080, H = 1350, S = 2, F = "'Plus Jakarta Sans', system-ui, sans-serif";
+  var cv = document.createElement("canvas"); cv.width = W * S; cv.height = H * S;
+  var c = cv.getContext("2d"); c.scale(S, S);
+  var BROWN = "#534840", MUTED = "#76695f", LINE = "#e7e2dc", P = PROFILES[r.utama], PL = PLAN[r.utama];
+  c.fillStyle = "#f6f4f1"; c.fillRect(0, 0, W, H);
+  ["#d82a29", "#f9b413", "#007664", "#054f86"].forEach(function (col, i) { c.fillStyle = col; c.fillRect(i * W / 4, 0, W / 4 + 1, 12); });
+  var logo = document.querySelector(".home img");
+  if (logo && logo.naturalWidth) c.drawImage(logo, 80, 84, 58 * logo.naturalWidth / logo.naturalHeight, 58);
+  c.textBaseline = "alphabetic"; c.textAlign = "right"; c.fillStyle = MUTED; c.font = "700 17px " + F; spaced(c, 3);
+  c.fillText("VISION BOARD · " + (info.tanggal || "").slice(0, 4), 1000, 120); c.textAlign = "left";
+  function card(x, y, w, h, fill) { rr(c, x, y, w, h, 26); c.fillStyle = fill || "#fff"; c.fill(); if (!fill) { c.strokeStyle = LINE; c.lineWidth = 1.5; c.stroke(); } }
+  // hero
+  card(80, 164, 920, 212);
+  rr(c, 114, 195, 150, 150, 32); c.fillStyle = COLORS[r.utama]; c.fill();
+  c.fillStyle = TEXTC[r.utama]; c.font = "800 92px " + F; spaced(c, 0); c.textAlign = "center"; c.fillText(r.utama, 189, 304);
+  if (r.sekunder) {
+    rr(c, 215, 296, 68, 68, 18); c.fillStyle = "#fff"; c.fill();
+    rr(c, 220, 301, 58, 58, 15); c.fillStyle = COLORS[r.sekunder]; c.fill();
+    c.fillStyle = TEXTC[r.sekunder]; c.font = "800 32px " + F; c.fillText(r.sekunder, 249, 342);
+  }
+  c.textAlign = "left";
+  c.fillStyle = MUTED; c.font = "700 16px " + F; spaced(c, 2.5); c.fillText("GAYA KERJA SAYA", 312, 232); spaced(c, 0);
+  var nm = info.nama, fs = 46; c.font = "800 " + fs + "px " + F;
+  while (c.measureText(nm).width > 660 && fs > 28) { fs -= 2; c.font = "800 " + fs + "px " + F; }
+  c.fillStyle = BROWN; c.fillText(nm, 312, 290);
+  c.font = "700 25px " + F; c.fillStyle = r.utama === "I" ? "#b07d00" : COLORS[r.utama]; c.fillText(P.title, 312, 330);
+  if (r.sekunder) { var tw = c.measureText(P.title).width; c.fillStyle = MUTED; c.font = "600 25px " + F; c.fillText(" · Profil " + r.utama + "/" + r.sekunder, 312 + tw, 330); }
+  // tiles
+  function tile(x, y, w, h, title, dot, items, mark, markColor) {
+    card(x, y, w, h);
+    rr(c, x + 28, y + 30, 12, 12, 3); c.fillStyle = dot; c.fill();
+    c.fillStyle = MUTED; c.font = "700 16px " + F; spaced(c, 2); c.fillText(title.toUpperCase(), x + 50, y + 42); spaced(c, 0);
+    var yy = y + 84; c.font = "600 21px " + F;
+    items.forEach(function (it) {
+      var lines = wrapLines(c, it, w - 90);
+      c.fillStyle = markColor; c.font = "800 21px " + F; c.fillText(mark, x + 28, yy); c.font = "600 21px " + F; c.fillStyle = "#2b2622";
+      lines.forEach(function (ln, i) { c.fillText(ln, x + 60, yy + i * 28); });
+      yy += lines.length * 28 + 16;
+    });
+  }
+  tile(80, 398, 448, 276, "Kekuatan saya", "#007664", PL.bStr, "✓", "#007664");
+  tile(552, 398, 448, 276, "Yang sedang saya latih", "#054f86", PL.bHab, "→", "#054f86");
+  tile(80, 697, 448, 322, "Tantangan 30 hari", "#d82a29", PL.bWeek.map(function (w, i) { return "Mg " + (i + 1) + " · " + w; }), "☐", "#d82a29");
+  // komposisi
+  card(552, 697, 448, 322);
+  rr(c, 580, 727, 12, 12, 3); c.fillStyle = "#f9b413"; c.fill();
+  c.fillStyle = MUTED; c.font = "700 16px " + F; spaced(c, 2); c.fillText("KOMPOSISI DISC SAYA", 602, 739); spaced(c, 0);
+  LETTERS.forEach(function (L, i) {
+    var y = 778 + i * 38;
+    c.font = "800 21px " + F; c.fillStyle = L === "I" ? "#b07d00" : COLORS[L]; c.fillText(L, 580, y);
+    rr(c, 626, y - 15, 304, 16, 8); c.fillStyle = "#ece7e1"; c.fill();
+    var fw = Math.max(16, 304 * r.skor[L] / QUESTIONS.length);
+    if (r.skor[L] > 0) { rr(c, 626, y - 15, fw, 16, 8); c.fillStyle = COLORS[L]; c.fill(); }
+    c.fillStyle = "#2b2622"; c.fillText(String(r.skor[L]), 942, y);
+  });
+  var lows = lowStyles(r).slice(0, 2);
+  c.font = "500 18px " + F; c.fillStyle = BROWN; c.fillText("Belajar dari rekan bergaya " + lows.join(" & "), 580, 940);
+  // motto
+  card(80, 1042, 920, 189, "#054f86");
+  c.fillStyle = "#f9b413"; c.font = "800 80px " + F; c.fillText("\u201C", 112, 1150);
+  c.fillStyle = "#fff"; c.font = "italic 700 28px " + F;
+  var ml = wrapLines(c, PL.bMotto, 780), my = 1137 - (ml.length - 1) * 19;
+  ml.forEach(function (ln, i) { c.fillText(ln, 178, my + i * 38); });
+  // footer
+  var d = /^(\d{4})-(\d{2})-(\d{2})/.exec(info.tanggal || ""), tgl = d ? (+d[3]) + " " + BULAN[+d[2] - 1] + " " + d[1] : "";
+  c.font = "600 16px " + F; c.fillStyle = MUTED; c.fillText("Tes Gaya Kerja DISC · ", 80, 1270);
+  var w1 = c.measureText("Tes Gaya Kerja DISC · ").width; c.font = "700 16px " + F; c.fillStyle = BROWN; c.fillText("East2West Property", 80 + w1, 1270);
+  c.textAlign = "right"; c.font = "600 16px " + F; c.fillStyle = MUTED; c.fillText(tgl + " · Happy Closing!", 1000, 1270); c.textAlign = "left";
+  return cv;
+}
+var boardBlobUrl = "";
+function renderBoard(r) {
+  var go = function () {
+    try {
+      var cv = drawBoard(r, state.info);
+      $("vb-img").src = cv.toDataURL("image/png");
+      cv.toBlob(function (b) {
+        if (!b) return;
+        if (boardBlobUrl) URL.revokeObjectURL(boardBlobUrl);
+        boardBlobUrl = URL.createObjectURL(b);
+        var a = $("vb-dl"); a.href = boardBlobUrl;
+        a.download = "Vision-Board-DISC-" + state.info.nama.replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "") + ".png";
+      }, "image/png");
+    } catch (e) { $("vb-box").classList.add("hidden"); }
+  };
+  if (document.fonts && document.fonts.load) {
+    Promise.all(["800 46px", "700 25px", "600 21px", "italic 700 28px"].map(function (f) { return document.fonts.load(f + " 'Plus Jakarta Sans'"); }))
+      .then(go, go);
+  } else go();
+}
+
 var COLORS = { D: "#d82a29", I: "#f9b413", S: "#007664", C: "#054f86" };
 var TEXTC = { D: "#fff", I: "#3d2c00", S: "#fff", C: "#fff" };
 var LETTERS = ["D", "I", "S", "C"];
@@ -623,21 +877,21 @@ function renderResult(r) {
   var P = PROFILES[r.utama];
   $("r-name").textContent = "Hasil untuk " + state.info.nama;
   $("r-badge").textContent = r.utama; $("r-badge").style.background = COLORS[r.utama]; $("r-badge").style.color = TEXTC[r.utama];
-  $("r-combo").textContent = "Gaya utama: " + r.utama + " — " + P.name + (r.sekunder ? "  ·  Profil " + r.utama + "/" + r.sekunder : "");
+  $("r-combo").textContent = "Gaya utama: " + r.utama + " (" + P.name + ")" + (r.sekunder ? "  ·  Profil " + r.utama + "/" + r.sekunder : "");
   $("r-title").textContent = P.title;
   $("r-desc").textContent = P.desc;
   $("r-str").innerHTML = P.str.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("");
   $("r-role").textContent = P.role;
-  $("r-grow").textContent = P.grow;
   if (r.sekunder) {
     var S = PROFILES[r.sekunder];
     $("r-sbadge").textContent = r.sekunder; $("r-sbadge").style.background = COLORS[r.sekunder]; $("r-sbadge").style.color = TEXTC[r.sekunder];
-    $("r-sec").innerHTML = "<b>" + r.sekunder + " — " + S.name + " (" + esc(S.title) + ").</b> Gaya ini melengkapi gaya utama Anda dengan " + esc(S.sec) + ".";
+    $("r-sec").innerHTML = "<b>" + r.sekunder + ": " + S.name + " (" + esc(S.title) + ").</b> Gaya ini melengkapi gaya utama Anda dengan " + esc(S.sec) + ".";
   } else {
     $("r-sbadge").textContent = r.utama; $("r-sbadge").style.background = COLORS[r.utama]; $("r-sbadge").style.color = TEXTC[r.utama];
     $("r-sec").textContent = "Semua jawaban Anda konsisten pada gaya " + r.utama + ", sehingga tidak muncul gaya sekunder yang menonjol. Ini menunjukkan karakter " + P.name + " yang sangat kuat.";
   }
-  $("t-msg").innerHTML = "Terima kasih, <b>" + esc(state.info.nama.split(" ")[0]) + "</b>, sudah meluangkan waktu mengikuti tes gaya kerja East2West Property. Setiap gaya punya caranya sendiri untuk memenangkan hati klien — yang terpenting adalah mengenali kekuatan Anda dan memakainya dengan sepenuh hati.";
+  renderPlan(r); renderBoard(r);
+  $("t-msg").innerHTML = "Terima kasih, <b>" + esc(state.info.nama.split(" ")[0]) + "</b>, sudah meluangkan waktu mengikuti tes gaya kerja East2West Property. Setiap gaya punya caranya sendiri untuk memenangkan hati klien. Yang terpenting adalah mengenali kekuatan Anda dan memakainya dengan sepenuh hati.";
   $("t-motto").textContent = "“" + P.motto + "”";
   $("r-bars").innerHTML = LETTERS.map(function (L) {
     return '<div class="bar"><span><b style="color:' + (L === "I" ? "#b07d00" : COLORS[L]) + '">' + L + "</b> " + PROFILES[L].name.replace("Conscientiousness", "Conscient.") + '</span><div class="track"><div class="fill" style="width:' +
@@ -718,7 +972,7 @@ function renderTable() {
   $("chips").innerHTML = LETTERS.map(function (L) {
     return '<span class="chip"><i style="background:' + COLORS[L] + '"></i>' + L + " · " + PROFILES[L].name + ": " + cnt[L] + "</span>";
   }).join("") + (wait ? '<span class="chip"><i style="background:#c3c9d3"></i>Belum selesai: ' + wait + "</span>" : "");
-  var tag = function (L) { return COLORS[L] ? '<span class="tag" style="background:' + COLORS[L] + ';color:' + TEXTC[L] + '">' + L + "</span>" : '<span class="tag none">–</span>'; };
+  var tag = function (L) { return COLORS[L] ? '<span class="tag" style="background:' + COLORS[L] + ';color:' + TEXTC[L] + '">' + L + "</span>" : '<span class="tag none">-</span>'; };
   $("tbody").innerHTML = rows.length ? rows.map(function (r) {
     var who = "<td><b>" + esc(r.nama) + '</b><span class="sub">' + esc(r.email || "") + "</span></td>";
     if (r.status === "Belum selesai") {
